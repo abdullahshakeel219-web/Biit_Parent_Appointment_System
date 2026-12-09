@@ -7,7 +7,7 @@ function AppointmentTable({ appointments = [] }) {
     return (
         <div className="appointment-table">
 
-            <h3>Next Appointments</h3>
+            
 
             <table>
                 <thead>

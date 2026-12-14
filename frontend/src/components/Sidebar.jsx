@@ -1,29 +1,19 @@
 import { NavLink } from 'react-router-dom'
 import './Sidebar.css'
 
-function Sidebar({ links, title }) {
+export default function Sidebar({ links, role, name, onLogout }) {
   return (
     <aside className="sidebar">
-      <div className="sidebar-title">{title}</div>
-
-      <nav>
-        {links.map((link) => (
-          <NavLink
-            key={link.to}
-            to={link.to}
-            end={link.end}
-            className={({ isActive }) =>
-              isActive ? 'sidebar-link active' : 'sidebar-link'
-            }
-          >
-            {link.label}
-          </NavLink>
+      <div className="brand"><span className="brand-mark" aria-hidden="true">B</span><span>BIIT <small>{role} Portal</small></span></div>
+      <nav aria-label={`${role} navigation`}>
+        {links.map(({ to, label, end }) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => isActive ? 'sidebar-link active' : 'sidebar-link'}>{label}</NavLink>
         ))}
       </nav>
-
-      <button className="sidebar-logout">Logout</button>
+      <div className="sidebar-foot">
+        <span>{name}</span>
+        <button className="sidebar-logout" onClick={onLogout}>Logout</button>
+      </div>
     </aside>
   )
 }
-
-export default Sidebar

@@ -2,15 +2,8 @@
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 18px 20px;
 }
 
-.stat-label {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.stat-value {
-  font-size: 28px;
-  font-weight: 700;
-}
+.stat-label { color: var(--text-muted); font-size: 14px; font-weight: 600; }
+.stat-value { margin-top: 4px; font-size: clamp(28px, 3vw, 36px); line-height: 1.15; font-weight: 750; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }

@@ -1,12 +1,5 @@
 import './Button.css'
 
-function Button({ children, onClick, type = 'button', variant='primary'}) {
-   
-  return (
-    <button className={`btn btn-${variant}`} type={type} onClick={onClick}>
-      {children}
-    </button>
-  )
+export default function Button({ children, type = 'button', variant = 'primary', ...props }) {
+  return <button type={type} className={`btn btn-${variant}`} {...props}>{children}</button>
 }
-
-export default Button

@@ -1,41 +1,18 @@
+import StatusBadge from './StatusBadge'
+import { DataTable } from './ui'
+import { formatDate, formatTime } from '../data/appointments.js'
 
-import "./AppointmentTable.css";
-import StatusBadge from "./StatusBadge";
-
-function AppointmentTable({ appointments = [] }) {
-
-    return (
-        <div className="appointment-table">
-
-            
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Teacher</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {appointments.map((a) => (
-                        <tr key={a.id}>
-                            <td>{a.teacher}</td>
-                            <td>{a.date}</td>
-                            <td>{a.time}</td>
-                            <td>
-                                <StatusBadge status={a.status} />
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-
-            </table>
-
-        </div>
-    );
+export default function AppointmentTable({ appointments = [], showParent = false, showStudent = false, actions, empty }) {
+  const columns = [...(showParent ? ['Parent'] : []), ...(showStudent ? ['Student'] : []), 'Teacher', 'Date', 'Time', 'Status']
+  if (actions) columns.push('Actions')
+  const rows = appointments.map((item) => ({
+    key: item.id,
+    cells: [
+      ...(showParent ? [item.parentName] : []),
+      ...(showStudent ? [item.studentName] : []),
+      item.teacherName, formatDate(item.date), formatTime(item.startTime), <StatusBadge status={item.status} />,
+      ...(actions ? [actions(item)] : []),
+    ],
+  }))
+  return <DataTable columns={columns} rows={rows} empty={empty} />
 }
-
-export default AppointmentTable;

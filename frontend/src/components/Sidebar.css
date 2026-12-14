@@ -1,50 +1,39 @@
 .sidebar {
+  position: sticky;
+  top: 0;
   width: var(--sidebar-width);
-  background: var(--primary);
+  height: 100dvh;
+  overflow: auto;
+  background: #115538;
   color: #fff;
   display: flex;
   flex-direction: column;
-  padding: 16px 12px;
-  min-height: 100vh;
+  padding: 23px 16px 14px;
 }
 
-.sidebar-title {
-  font-size: 16px;
-  font-weight: 700;
-  padding: 8px 12px 20px;
-}
-
-.sidebar nav {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-
+.sidebar .brand { margin: 0 8px 28px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 5px; flex: 1; }
 .sidebar-link {
-  color: #e7f4ed;
-  text-decoration: none;
+  color: #edf6f1;
   padding: 10px 12px;
   border-radius: 8px;
+  text-decoration: none;
   font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
 }
+.sidebar-link:hover { background: rgb(255 255 255 / 12%); }
+.sidebar-link.active { background: #e7f4ed; color: #124931; font-weight: 750; }
+.sidebar-link:focus-visible, .sidebar-logout:focus-visible { outline-color: #e7f4ed; }
+.sidebar-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; padding: 13px 8px 2px; border-top: 1px solid rgb(255 255 255 / 25%); }
+.sidebar-foot span { flex: 1; font-size: 13px; }
+.sidebar-logout { background: transparent; border: 1px solid rgb(255 255 255 / 36%); border-radius: 8px; color: #fff; padding: 7px 8px; cursor: pointer; font: inherit; font-size: 13px; }
+.sidebar-logout:hover { background: rgb(255 255 255 / 12%); }
 
-.sidebar-link:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.sidebar-link.active {
-  background: #fff;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-.sidebar-logout {
-  background: transparent;
-  border: none;
-  color: #e7f4ed;
-  text-align: left;
-  padding: 10px 12px;
-  cursor: pointer;
-  font-size: 14px;
+@media (max-width: 740px) {
+  .sidebar { position: static; width: 100%; height: auto; padding: 12px 14px; }
+  .sidebar .brand { margin: 0 2px 12px; }
+  .sidebar nav { display: flex; flex-direction: row; flex-wrap: wrap; gap: 5px; padding: 3px; }
+  .sidebar-link { padding: 7px 9px; }
+  .sidebar-foot { margin-top: 8px; padding: 8px 2px 0; }
 }

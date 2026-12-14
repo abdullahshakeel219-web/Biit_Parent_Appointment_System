@@ -1,23 +1,13 @@
-import './Input.css';
+import { useId } from 'react'
+import './Input.css'
 
-function Input({ label, type='text', placeholder, name, id,value,onChange }) {
+export default function Input({ label, id, ...props }) {
+  const generatedId = useId()
+  const inputId = id ?? generatedId
   return (
     <div className="input-group">
-      <label className="input-label" htmlFor={id}>
-        {label}
-      </label>
-
-      <input
-        className="input-field"
-        id={id}
-        type={type}
-        placeholder={placeholder}
-        name={name}
-        value={value}
-        onChange={onChange}
-      />
+      <label className="input-label" htmlFor={inputId}>{label}</label>
+      <input className="input-field" id={inputId} {...props} />
     </div>
-  );
+  )
 }
-
-export default Input;

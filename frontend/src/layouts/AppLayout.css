@@ -1,12 +1,22 @@
-.app-layout {
+.app-layout { display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); min-height: 100vh; }
+.app-content { min-width: 0; width: 100%; max-width: 1500px; margin-inline: auto; padding: 22px clamp(16px, 3.5vw, 52px) 48px; }
+.portal-top {
   display: flex;
-  min-height: 100vh;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 650;
 }
+.demo-label { border: 1px solid #c5dbcd; border-radius: 999px; padding: 4px 9px; color: var(--primary-dark); background: #ecf7f0; }
 
-.app-content {
-  flex: 1;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+@media (max-width: 740px) {
+  .app-layout { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .app-content { padding-top: 14px; }
+  .portal-top { margin-bottom: 18px; }
 }

@@ -1,0 +1,15 @@
+@baseUrl = http://localhost:5080
+
+GET {{baseUrl}}/
+Accept: application/json
+
+###
+
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "parent@biit.example",
+  "password": "Demo123!",
+  "role": "Parent"
+}
